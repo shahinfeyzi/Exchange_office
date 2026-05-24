@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExchangeOffice.Client/ExchangeOffice.Client.csproj" Id="6f605177-fdd8-4ab3-9558-a6e4feb267b7" />
+  <Project Path="ExchangeOffice.Contracts/ExchangeOffice.Contracts.csproj" Id="f9024d82-59a0-4617-99c5-f243ce85e2e2" />
+  <Project Path="ExchangeOffice.Data/ExchangeOffice.Data.csproj" Id="8e9b64fd-e377-4854-9ac5-3a1b3a9d642a" />
+  <Project Path="ExchangeOffice.Service/ExchangeOffice.Service.csproj" Id="67f408d6-2328-4611-9d94-904d68bf7e80" />
+</Solution>

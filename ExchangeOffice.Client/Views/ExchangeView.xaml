@@ -1,0 +1,89 @@
+<UserControl x:Class="ExchangeOffice.Client.Views.ExchangeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="700">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- User Selection -->
+        <Border Grid.Row="0" Background="#FFECF0F1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Select User:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Users}"
+                         SelectedValuePath="Id" SelectedValue="{Binding SelectedUserId}"
+                         DisplayMemberPath="Username" Height="25" Padding="5"/>
+            </Grid>
+        </Border>
+
+        <!-- Exchange Section -->
+        <Border Grid.Row="1" Background="#FFE3F2FD" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Operation:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" Text="{Binding ExchangeType}" Height="25" Padding="5" Margin="0,0,10,0">
+                    <ComboBoxItem>Buy</ComboBoxItem>
+                    <ComboBoxItem>Sell</ComboBoxItem>
+                </ComboBox>
+                <TextBlock Grid.Column="2" Text="Amount:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Grid.Column="3" Text="{Binding ExchangeAmount, UpdateSourceTrigger=PropertyChanged}"
+                         Height="25" Padding="5" Margin="0,0,10,0"/>
+                <Button Grid.Column="4" Content="Execute Exchange" Command="{Binding ExchangeCommand}"
+                        Padding="10,5"/>
+            </Grid>
+        </Border>
+
+        <!-- Preview Section -->
+        <Border Grid.Row="2" Background="#FFF8E1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Currency:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Grid.Column="1" Text="{Binding ExchangeCurrency, UpdateSourceTrigger=PropertyChanged}"
+                         Height="25" Padding="5" Margin="0,0,10,0" IsReadOnly="True" Background="#FFF0F0F0"/>
+                <TextBlock Grid.Column="2" Text="Preview (PLN):" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+                <TextBlock Grid.Column="3" Text="{Binding PlnPreview}" VerticalAlignment="Center"
+                         Height="25" Padding="5" FontWeight="Bold" Foreground="#FF2C3E50"/>
+            </Grid>
+        </Border>
+
+        <!-- Current Rates Table (Clickable) -->
+        <TextBlock Grid.Row="3" Text="Click on a currency to select it:" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <DataGrid Grid.Row="3" ItemsSource="{Binding CurrentRates}" AutoGenerateColumns="False"
+                  IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                  SelectionMode="Single" SelectionUnit="FullRow"
+                  MouseDoubleClick="DataGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Currency" Binding="{Binding CurrencyCode}" Width="100"/>
+                <DataGridTextColumn Header="Rate (PLN)" Binding="{Binding Rate, StringFormat=F4}" Width="120"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding EffectiveDate, StringFormat=yyyy-MM-dd}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
