@@ -5,15 +5,18 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              d:DesignHeight="400" d:DesignWidth="600">
-    <Grid Margin="10">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="User Management" Style="{StaticResource TextHeader}"/>
+
         <!-- Register User Section -->
-        <Border Grid.Row="0" Background="#FFECF0F1" Padding="10" Margin="0,0,0,10">
+        <Border Grid.Row="1" Style="{StaticResource CardPanel}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -21,22 +24,34 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Column="0" Text="New Username:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="0" Text="New Username:" Style="{StaticResource TextLabel}" Margin="0,0,16,0"/>
+                
                 <TextBox Grid.Column="1" Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}"
-                         Height="25" Padding="5"/>
-                <Button Grid.Column="2" Content="Register User" Command="{Binding RegisterUserCommand}"
-                        Margin="10,0,0,0" Padding="10,5"/>
+                         VerticalAlignment="Center"/>
+                
+                <Button Grid.Column="2" Content="Register New Account" Command="{Binding RegisterUserCommand}"
+                        Margin="16,0,0,0"/>
             </Grid>
         </Border>
 
         <!-- Users List -->
-        <DataGrid Grid.Row="1" ItemsSource="{Binding Users}" AutoGenerateColumns="False"
-                  IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="100"/>
-                <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="200"/>
-                <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt}" Width="200"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <Border Grid.Row="2" Style="{StaticResource CardPanel}" Margin="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="System Registered Accounts" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,16"/>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Users}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="User ID" Binding="{Binding Id}" Width="100"/>
+                        <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="250"/>
+                        <DataGridTextColumn Header="Registration Date" Binding="{Binding CreatedAt, StringFormat=g}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignHeight="400" d:DesignWidth="600">
-    <Grid Margin="10">
+             d:DesignHeight="450" d:DesignWidth="650">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -13,24 +13,27 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- User Selection -->
-        <Border Grid.Row="0" Background="#FFECF0F1" Padding="10" Margin="0,0,0,10">
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Balances &amp; Top-up" Style="{StaticResource TextHeader}"/>
+
+        <!-- User Selection Card -->
+        <Border Grid.Row="1" Style="{StaticResource CardPanel}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Column="0" Text="Select User:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="0" Text="Select User Account:" Style="{StaticResource TextLabel}" Margin="0,0,16,0"/>
+                
                 <ComboBox Grid.Column="1" ItemsSource="{Binding Users}"
-                         SelectedValuePath="Id" SelectedValue="{Binding SelectedUserId}"
-                         DisplayMemberPath="Username" Height="25" Padding="5"/>
+                          SelectedValuePath="Id" SelectedValue="{Binding SelectedUserId}"
+                          DisplayMemberPath="Username" VerticalAlignment="Center"/>
             </Grid>
         </Border>
 
-        <!-- Top-up Section -->
-        <Border Grid.Row="1" Background="#FFE8F5E9" Padding="10" Margin="0,0,0,10">
+        <!-- Top-up Section Card -->
+        <Border Grid.Row="2" Style="{StaticResource CardPanel}" Background="#11221a" BorderBrush="#1a3a2a">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -40,24 +43,43 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Column="0" Text="Top-up:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="0" Text="Top-up Amount:" Style="{StaticResource TextLabel}" Foreground="{StaticResource AccentEmerald}" Margin="0,0,12,0"/>
                 <TextBox Grid.Column="1" Text="{Binding TopUpAmount, UpdateSourceTrigger=PropertyChanged}"
-                         Height="25" Padding="5" Margin="0,0,10,0"/>
-                <TextBlock Grid.Column="2" Text="Currency:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                         VerticalAlignment="Center" Margin="0,0,16,0"/>
+                
+                <TextBlock Grid.Column="2" Text="Currency (e.g. PLN):" Style="{StaticResource TextLabel}" Foreground="{StaticResource AccentEmerald}" Margin="0,0,12,0"/>
                 <TextBox Grid.Column="3" Text="{Binding TopUpCurrency, UpdateSourceTrigger=PropertyChanged}"
-                         Height="25" Padding="5" Margin="0,0,10,0"/>
-                <Button Grid.Column="4" Content="Top Up" Command="{Binding TopUpCommand}"
-                        Padding="10,5"/>
+                         VerticalAlignment="Center" Margin="0,0,16,0"/>
+                
+                <Button Grid.Column="4" Content="Top Up Balance" Command="{Binding TopUpCommand}"
+                        Background="{StaticResource AccentEmerald}"/>
             </Grid>
         </Border>
 
-        <!-- Balances List -->
-        <DataGrid Grid.Row="2" ItemsSource="{Binding Balances}" AutoGenerateColumns="False"
-                  IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Currency" Binding="{Binding CurrencyCode}" Width="150"/>
-                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat=F2}" Width="200"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <!-- Balances List Card -->
+        <Border Grid.Row="3" Style="{StaticResource CardPanel}" Margin="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Account Currency Balances" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,16"/>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Balances}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Currency Code" Binding="{Binding CurrencyCode}" Width="200">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="{StaticResource AccentIndigo}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Available Balance" Binding="{Binding Amount, StringFormat=N2}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

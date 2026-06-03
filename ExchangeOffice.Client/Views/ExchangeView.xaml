@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignHeight="500" d:DesignWidth="700">
-    <Grid Margin="10">
+             d:DesignHeight="550" d:DesignWidth="750">
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -13,77 +13,121 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- User Selection -->
-        <Border Grid.Row="0" Background="#FFECF0F1" Padding="10" Margin="0,0,0,10">
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Currency Exchange Trades" Style="{StaticResource TextHeader}"/>
+
+        <!-- User Selection Card -->
+        <Border Grid.Row="1" Style="{StaticResource CardPanel}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Column="0" Text="Select User:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="0" Text="Select User Account:" Style="{StaticResource TextLabel}" Margin="0,0,16,0"/>
+                
                 <ComboBox Grid.Column="1" ItemsSource="{Binding Users}"
-                         SelectedValuePath="Id" SelectedValue="{Binding SelectedUserId}"
-                         DisplayMemberPath="Username" Height="25" Padding="5"/>
+                          SelectedValuePath="Id" SelectedValue="{Binding SelectedUserId}"
+                          DisplayMemberPath="Username" VerticalAlignment="Center"/>
             </Grid>
         </Border>
 
-        <!-- Exchange Section -->
-        <Border Grid.Row="1" Background="#FFE3F2FD" Padding="10" Margin="0,0,0,10">
+        <!-- Operation & Preview Card (Two column split) -->
+        <Grid Grid.Row="2" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left column: Exchange trade entry -->
+            <Border Grid.Column="0" Style="{StaticResource CardPanel}" Background="#111c2e" BorderBrush="#1e3456" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Create Trade Order" FontSize="13" FontWeight="Bold" Foreground="{StaticResource PrimaryBlue}" Margin="0,0,0,12"/>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="Action:" Style="{StaticResource TextLabel}" Margin="0,0,8,0"/>
+                        <ComboBox Grid.Column="1" SelectedValue="{Binding ExchangeType}" SelectedValuePath="Content" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <ComboBoxItem>Buy</ComboBoxItem>
+                            <ComboBoxItem>Sell</ComboBoxItem>
+                        </ComboBox>
+
+                        <TextBlock Grid.Column="2" Text="Amount:" Style="{StaticResource TextLabel}" Margin="0,0,8,0"/>
+                        <TextBox Grid.Column="3" Text="{Binding ExchangeAmount, UpdateSourceTrigger=PropertyChanged}"
+                                 VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                        <Button Grid.Column="4" Content="Execute Order" Command="{Binding ExchangeCommand}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Right column: Rate Preview -->
+            <Border Grid.Column="1" Style="{StaticResource CardPanel}" Background="#241e17" BorderBrush="#3f3120" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Order Preview Summary" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AccentRose}" Margin="0,0,0,12"/>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Traded Currency:" Style="{StaticResource TextLabel}" Margin="0,0,12,6"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ExchangeCurrency}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,6"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Total Cost (PLN):" Style="{StaticResource TextLabel}" FontWeight="Bold" Margin="0,0,12,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding PlnPreview}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentRose}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Current Rates Card -->
+        <Border Grid.Row="3" Style="{StaticResource CardPanel}" Margin="0">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                <TextBlock Grid.Column="0" Text="Operation:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <ComboBox Grid.Column="1" Text="{Binding ExchangeType}" Height="25" Padding="5" Margin="0,0,10,0">
-                    <ComboBoxItem>Buy</ComboBoxItem>
-                    <ComboBoxItem>Sell</ComboBoxItem>
-                </ComboBox>
-                <TextBlock Grid.Column="2" Text="Amount:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <TextBox Grid.Column="3" Text="{Binding ExchangeAmount, UpdateSourceTrigger=PropertyChanged}"
-                         Height="25" Padding="5" Margin="0,0,10,0"/>
-                <Button Grid.Column="4" Content="Execute Exchange" Command="{Binding ExchangeCommand}"
-                        Padding="10,5"/>
+                <TextBlock Grid.Row="0" Text="Live Exchange Rates (NBP API)" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,4"/>
+                <TextBlock Grid.Row="1" Text="💡 Double-click any row to auto-select that currency for your trade." FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,0,0,12"/>
+
+                <DataGrid Grid.Row="2" ItemsSource="{Binding CurrentRates}" AutoGenerateColumns="False"
+                          IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                          MouseDoubleClick="DataGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Currency" Binding="{Binding CurrencyCode}" Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="{StaticResource AccentIndigo}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Current Rate (PLN)" Binding="{Binding Rate, StringFormat=F4}" Width="250"/>
+                        <DataGridTextColumn Header="Effective Rate Date" Binding="{Binding EffectiveDate, StringFormat=yyyy-MM-dd}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </Grid>
         </Border>
-
-        <!-- Preview Section -->
-        <Border Grid.Row="2" Background="#FFF8E1" Padding="10" Margin="0,0,0,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Grid.Column="0" Text="Currency:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <TextBox Grid.Column="1" Text="{Binding ExchangeCurrency, UpdateSourceTrigger=PropertyChanged}"
-                         Height="25" Padding="5" Margin="0,0,10,0" IsReadOnly="True" Background="#FFF0F0F0"/>
-                <TextBlock Grid.Column="2" Text="Preview (PLN):" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
-                <TextBlock Grid.Column="3" Text="{Binding PlnPreview}" VerticalAlignment="Center"
-                         Height="25" Padding="5" FontWeight="Bold" Foreground="#FF2C3E50"/>
-            </Grid>
-        </Border>
-
-        <!-- Current Rates Table (Clickable) -->
-        <TextBlock Grid.Row="3" Text="Click on a currency to select it:" FontWeight="Bold" Margin="0,0,0,10"/>
-
-        <DataGrid Grid.Row="3" ItemsSource="{Binding CurrentRates}" AutoGenerateColumns="False"
-                  IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
-                  SelectionMode="Single" SelectionUnit="FullRow"
-                  MouseDoubleClick="DataGrid_MouseDoubleClick">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Currency" Binding="{Binding CurrencyCode}" Width="100"/>
-                <DataGridTextColumn Header="Rate (PLN)" Binding="{Binding Rate, StringFormat=F4}" Width="120"/>
-                <DataGridTextColumn Header="Date" Binding="{Binding EffectiveDate, StringFormat=yyyy-MM-dd}" Width="150"/>
-            </DataGrid.Columns>
-        </DataGrid>
     </Grid>
 </UserControl>

@@ -12,13 +12,14 @@ namespace ExchangeOffice.Client.ViewModels
         public MainViewModel()
         {
             // Initialize view models
+            ReportsViewModel = new ViewModels.ReportsViewModel();
             UserManagementViewModel = new ViewModels.UserManagementViewModel();
             BalanceViewModel = new ViewModels.BalanceViewModel();
             ExchangeViewModel = new ViewModels.ExchangeViewModel();
             TransactionHistoryViewModel = new ViewModels.TransactionHistoryViewModel();
             
             // Set default view
-            CurrentViewModel = UserManagementViewModel;
+            CurrentViewModel = ReportsViewModel;
             StatusMessage = "Welcome to Exchange Office";
         }
 
@@ -34,11 +35,13 @@ namespace ExchangeOffice.Client.ViewModels
             set => SetProperty(ref _statusMessage, value);
         }
 
+        public ReportsViewModel ReportsViewModel { get; }
         public UserManagementViewModel UserManagementViewModel { get; }
         public BalanceViewModel BalanceViewModel { get; }
         public ExchangeViewModel ExchangeViewModel { get; }
         public TransactionHistoryViewModel TransactionHistoryViewModel { get; }
 
+        public ICommand ShowReportsCommand => new RelayCommand(param => CurrentViewModel = ReportsViewModel);
         public ICommand ShowUserManagementCommand => new RelayCommand(param => CurrentViewModel = UserManagementViewModel);
         public ICommand ShowBalanceCommand => new RelayCommand(param => CurrentViewModel = BalanceViewModel);
         public ICommand ShowExchangeCommand => new RelayCommand(param => CurrentViewModel = ExchangeViewModel);
