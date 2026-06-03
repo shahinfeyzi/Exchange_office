@@ -1,187 +1,89 @@
-# Exchange Office Application
+# Course: Network Application Development
+## Project Title: Exchange Office Management System
+### Author: Shahin Feyzi
+### Student ID: [Insert Your Student ID here]
 
-A complete currency exchange management system built with WCF, WPF, and SQL Server. This project demonstrates a layered architecture with proper separation of concerns, implementing a full-stack solution for managing currency exchanges, user accounts, and transaction history.
+---
 
-## Features
+## 📝 Project Description
 
-- **User Management**: Register and manage user accounts
-- **Balance Management**: View balances and top-up accounts with different currencies
-- **Currency Exchange**: Buy and sell currencies with **real-time NBP exchange rates**
-- **Transaction History**: Track all transactions with filtering capabilities
-- **Live Exchange Rates**: Direct integration with National Bank of Poland (NBP) API
-- **Modern UI**: Clean WPF interface with MVVM pattern
+A complete, enterprise-grade currency exchange management system built with **WCF (Windows Communication Foundation)**, **WPF (Windows Presentation Foundation)**, and **SQL Server**. 
 
-## Architecture
+This project demonstrates a robust Service-Oriented Architecture (SOA) with a clean 3-tier layering:
+1. **Frontend Client (WPF):** Fully redesigned with a premium dark slate aesthetic using the MVVM (Model-View-ViewModel) pattern, custom control templates, and interactive animations.
+2. **Backend Service (WCF):** Manages all database calls, input validation, and business logic.
+3. **Database Layer (SQL Server):** Utilizes the ultra-fast **Dapper (Micro-ORM)** for executing SQL queries.
 
-The application follows a layered architecture:
+## 🚀 Key Features
+
+* **User Management:** Register, update, and manage system user accounts.
+* **Balances & Top-up:** Multi-currency wallet tracking with balance top-up operations.
+* **Exchange Trading Engine:** Real-time buy and sell operations against **live Polish National Bank (NBP) API exchange rates**. Includes input validation and overdraft protection.
+* **System Reports & Analytics Dashboard:** Real-time visual KPIs displaying total PLN volume, total transaction counts, user statistics, and currency distribution progress bars.
+* **Audit History Log:** Centralized accounting ledger tracking all transaction details with date-range filters.
+
+---
+
+## 📁 Repository Structure
 
 ```
-ExchangeOffice.Client (WPF UI)
-    ↓
-ExchangeOffice.Service (WCF Service)
-    ↓
-ExchangeOffice.Data (Data Access)
-    ↓
-SQL Server Database
+/project-root
+│
+├── ExchangeOffice.Contracts/      # Shared interfaces, contracts, and DTOs (WCF/WPF shared)
+├── ExchangeOffice.Data/           # Data Access layer containing Dapper repositories and SQL scripts
+│   └── Sql/                       # Database creation and sample seed scripts
+├── ExchangeOffice.Service/        # WCF Web Service implementation (Business Logic)
+├── ExchangeOffice.Client/         # WPF client desktop application (Frontend Views & ViewModels)
+├── ExchangeOffice.slnx            # Solution file for Visual Studio
+└── README.md                      # Project documentation and submission details
 ```
 
-### Projects Structure
+---
 
-- **ExchangeOffice.Contracts**: Shared contracts and DTOs
-- **ExchangeOffice.Data**: Data access layer with Dapper ORM
-- **ExchangeOffice.Service**: WCF service implementation
-- **ExchangeOffice.Client**: WPF client application
+## 🛠️ Setup & Running Instructions
 
-## Technologies Used
-
-- **.NET Framework 4.7.2**
-- **WCF (Windows Communication Foundation)**
-- **WPF (Windows Presentation Foundation)**
-- **SQL Server / SQL Express / LocalDB**
-- **Dapper ORM**
-- **MVVM Pattern**
-
-## Prerequisites
-
-- Visual Studio 2017 or later
-- SQL Server (Express or LocalDB)
-- .NET Framework 4.7.2 Developer Pack
-
-## Setup Instructions
+### Prerequisites
+* Visual Studio 2022 (with .NET Desktop Development and WCF workloads installed)
+* SQL Server (LocalDB or SQL Server Express)
+* .NET Framework 4.7.2 SDK
 
 ### 1. Database Setup
+1. Open SQL Server Management Studio (SSMS) or Visual Studio SQL Server Object Explorer.
+2. Connect to your SQL Server instance (e.g., `.\SQLEXPRESS`).
+3. Execute the SQL scripts located inside the repository in the following order:
+   1. `ExchangeOffice.Data/Sql/01_CreateSchema.sql` (Creates database and table schemas)
+   2. `ExchangeOffice.Data/Sql/02_InsertSampleData.sql` (Seeds initial users and balances)
 
-1. Open SQL Server Management Studio
-2. Connect to your SQL Server instance
-3. Execute the SQL scripts in order:
-   - `ExchangeOffice.Data/Sql/01_CreateSchema.sql`
-   - `ExchangeOffice.Data/Sql/02_InsertSampleData.sql`
+### 2. Connection String Configuration
+In the following files, update the connection strings to match your SQL Server instance name (if it differs from `.\SQLEXPRESS`):
+* [ExchangeOffice.Service/App.config](file:///c:/Users/shahi/Desktop/ExchangeOffice/ExchangeOffice.Service/App.config)
+* [ExchangeOffice.Data/App.config](file:///c:/Users/shahi/Desktop/ExchangeOffice/ExchangeOffice.Data/App.config)
 
-### 2. Install Dependencies
+*Note: The configurations are pre-configured to trust the server certificate (`TrustServerCertificate=True`) to comply with modern SSL requirements.*
 
-1. Open the solution in Visual Studio
-2. Right-click on the **ExchangeOffice.Data** project
-3. Select "Manage NuGet Packages"
-4. Search and install **Dapper** (version 2.0+)
+### 3. Running the Projects (Step-by-Step)
+Because the WCF Service uses local HTTP ports, **Visual Studio should be launched as Administrator** if port binding access is denied.
 
-### 3. Configure Connection String
+1. **Step 1: Start the Backend WCF Service**
+   - Open the solution file `ExchangeOffice.slnx` in Visual Studio.
+   - Click the green **Start (F5)** button at the top menu.
+   - This starts the WCF Service Host. The backend is now active at `http://localhost:8733/ExchangeOffice/Service/` and the WCF Test Client will pop up. Keep this running.
+   
+2. **Step 2: Start the Frontend WPF Client**
+   - Go back to Visual Studio.
+   - In the **Solution Explorer** (right side), right-click on the **ExchangeOffice.Client** project.
+   - Go to **Debug** -> select **Start New Instance** (Yeni Nüsxəni Başlat).
+   - The desktop client will open, automatically connecting to the backend!
 
-The connection string is configured in `ExchangeOffice.Data/App.config`. Update it if needed:
+---
 
-```xml
-<connectionStrings>
-    <add name="ExchangeOfficeDb"
-         connectionString="Server=YOUR_SERVER_NAME;Database=ExchangeOffice;Trusted_Connection=True;"
-         providerName="System.Data.SqlClient" />
-</connectionStrings>
-```
+## 📞 API Endpoints (WCF Contracts)
 
-### 4. Running the Application
-
-1. **Start the WCF Service**:
-   - Set **ExchangeOffice.Service** as startup project
-   - Press F5 to run
-   - The service will start at `http://localhost:8733/ExchangeOffice/Service/`
-
-2. **Start the WPF Client**:
-   - Set **ExchangeOffice.Client** as startup project
-   - Press F5 to run
-   - The client application will open
-
-## Usage Guide
-
-### User Management
-1. Click on the "Users" tab
-2. Enter a username and click "Register User"
-3. Click "Load Users" to see all registered users
-
-### Balance Management
-1. Click on the "Balances" tab
-2. Select a user from the dropdown
-3. Click "Load Balances" to view current balances
-4. Use the top-up section to add funds to any currency
-
-### Currency Exchange
-1. Click on the "Exchange" tab
-2. Select a user
-3. Choose "Buy" or "Sell"
-4. Enter the amount and currency code
-5. Click "Load Rates" to see current exchange rates
-6. Click "Execute" to perform the exchange
-
-### Transaction History
-1. Click on the "History" tab
-2. Select a user
-3. Use date filters to narrow down transactions
-4. Click "Load All" or "Filter by Date" to view transactions
-
-## Sample Data
-
-The database is pre-populated with:
-- 2 sample users (john_doe, jane_smith)
-- Initial PLN balances (10,000 PLN each)
-- **No exchange rates** - fetched directly from NBP API in real-time
-
-## API Endpoints
-
-The WCF service exposes the following operations:
-
-- `GetTestMessage()` - Test connectivity
-- `RegisterUser(RegisterUserRequest)` - Register new user
-- `GetUser(int userId)` - Get user details
-- `GetAllUsers()` - Get all users
-- `GetBalances(int userId)` - Get user balances
-- `TopUpBalance(TopUpRequest)` - Top-up account
-- `GetCurrentRate(string currencyCode)` - Get current rate
-- `GetCurrentRates()` - Get all current rates
-- `GetHistoricalRate(string currencyCode, DateTime date)` - Get historical rate
-- `GetHistoricalRates(string currencyCode, DateTime fromDate, DateTime toDate)` - Get historical rates range
-- `BuyCurrency(BuyCurrencyRequest)` - Buy currency
-- `SellCurrency(SellCurrencyRequest)` - Sell currency
-- `GetTransactions(int userId)` - Get user transactions
-- `GetTransactionsByDateRange(int userId, DateTime fromDate, DateTime toDate)` - Get transactions by date range
-
-## Testing with WCF Test Client
-
-To test individual service methods:
-
-1. Run the ExchangeOffice.Service project
-2. WCF Test Client will automatically open
-3. Double-click any method to test
-4. Enter parameters in JSON format (for complex types)
-
-## Troubleshooting
-
-### Common Issues
-
-1. **"Service not found" error**
-   - Ensure the WCF service is running
-   - Check the endpoint URL in the client configuration
-
-2. **Database connection errors**
-   - Verify SQL Server is running
-   - Check the connection string in App.config
-   - Ensure the database exists
-
-3. **Dapper not found**
-   - Install Dapper NuGet package in ExchangeOffice.Data project
-
-4. **Blank white screen in client**
-   - Check for binding errors in the Output window
-   - Ensure all view models and views are properly configured
-
-## Future Enhancements
-
-- Integration with NBP (National Bank of Poland) API for real rates
-- User authentication and authorization
-- Transaction reports and analytics
-- Support for more currencies
-- Web-based client application
-
-## Contributing
-
-This is a university project demonstrating enterprise application development patterns. Feel free to use it as a reference for your own projects.
-
-## License
-
-This project is for educational purposes only.
+The service contract exposes the following core operations:
+* `GetTestMessage()` - Connectivity check
+* `RegisterUser(request)` - Create new user account
+* `GetUser(userId)` / `GetAllUsers()` - Retrieve user data
+* `GetBalances(userId)` / `TopUpBalance(request)` - Wallet operations
+* `GetCurrentRates()` - Fetch real-time exchange rates from NBP API
+* `BuyCurrency(request)` / `SellCurrency(request)` - Trade operations
+* `GetAllTransactions()` - Fetch audit logs for the System Reports dashboard
