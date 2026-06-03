@@ -77,5 +77,10 @@ namespace ExchangeOffice.Client.Extensions
         {
             return Task.Run(() => service.GetTransactionsByDateRange(userId, fromDate, toDate));
         }
+
+        public static Task<ServiceResult<TransactionDto[]>> GetAllTransactionsAsync(this IExchangeOfficeService service)
+        {
+            return Task.Run(() => service.GetAllTransactions());
+        }
     }
 }

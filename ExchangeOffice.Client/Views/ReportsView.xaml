@@ -1,0 +1,162 @@
+<UserControl x:Class="ExchangeOffice.Client.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ExchangeOffice.Client.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="700">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Reports &amp; System Analytics" Style="{StaticResource TextHeader}" Margin="0"/>
+            <Button Grid.Column="1" Content="Refresh Data" Command="{Binding LoadReportsCommand}" Height="34" Padding="12,6"/>
+        </Grid>
+
+        <!-- Stats Cards Grid -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1: Total Volume -->
+            <Border Grid.Column="0" Style="{StaticResource CardPanel}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Total Exchange Volume" Style="{StaticResource TextLabel}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding TotalVolumePln, StringFormat={}{0:N2} PLN}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentEmerald}"/>
+                    <TextBlock Text="Total volume of buy &amp; sell trades" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 2: Total Transactions -->
+            <Border Grid.Column="1" Style="{StaticResource CardPanel}" Margin="5,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="System Transactions" Style="{StaticResource TextLabel}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding TotalTransactions}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentIndigo}"/>
+                    <TextBlock Text="All system-wide actions logged" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 3: Total Users -->
+            <Border Grid.Column="2" Style="{StaticResource CardPanel}" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Registered Accounts" Style="{StaticResource TextLabel}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding TotalUsers}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBlue}"/>
+                    <TextBlock Text="Total registered user database" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Lower Section (Left: Currency breakdown, Right: System transaction log) -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Currency Volume Breakdown -->
+            <Border Grid.Column="0" Style="{StaticResource CardPanel}" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Grid.Row="0" Text="Currency Exchange Volumes" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,16"/>
+                    
+                    <StackPanel Grid.Row="1">
+                        <!-- USD Volume -->
+                        <StackPanel Margin="0,0,0,14">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="USD Volume" FontSize="12" Foreground="{StaticResource TextLight}"/>
+                                <TextBlock Text="{Binding UsdVolume, StringFormat={}{0:N2} USD}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextLight}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar Value="{Binding UsdPercent}" Height="6" Background="{StaticResource BgSlate900}" Foreground="{StaticResource PrimaryBlue}" BorderThickness="0"/>
+                        </StackPanel>
+
+                        <!-- EUR Volume -->
+                        <StackPanel Margin="0,0,0,14">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="EUR Volume" FontSize="12" Foreground="{StaticResource TextLight}"/>
+                                <TextBlock Text="{Binding EurVolume, StringFormat={}{0:N2} EUR}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextLight}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar Value="{Binding EurPercent}" Height="6" Background="{StaticResource BgSlate900}" Foreground="{StaticResource AccentEmerald}" BorderThickness="0"/>
+                        </StackPanel>
+
+                        <!-- GBP Volume -->
+                        <StackPanel Margin="0,0,0,14">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="GBP Volume" FontSize="12" Foreground="{StaticResource TextLight}"/>
+                                <TextBlock Text="{Binding GbpVolume, StringFormat={}{0:N2} GBP}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextLight}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar Value="{Binding GbpPercent}" Height="6" Background="{StaticResource BgSlate900}" Foreground="{StaticResource AccentIndigo}" BorderThickness="0"/>
+                        </StackPanel>
+
+                        <!-- CHF Volume -->
+                        <StackPanel Margin="0,0,0,14">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="CHF Volume" FontSize="12" Foreground="{StaticResource TextLight}"/>
+                                <TextBlock Text="{Binding ChfVolume, StringFormat={}{0:N2} CHF}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextLight}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar Value="{Binding ChfPercent}" Height="6" Background="{StaticResource BgSlate900}" Foreground="{StaticResource AccentRose}" BorderThickness="0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Right: System Transaction Log -->
+            <Border Grid.Column="1" Style="{StaticResource CardPanel}" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Recent System-wide Activity" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextLight}" Margin="0,0,0,16"/>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding AllTransactions}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="User ID" Binding="{Binding UserId}" Width="65"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="70">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value="Buy">
+                                                <Setter Property="Foreground" Value="{StaticResource AccentEmerald}"/>
+                                            </Trigger>
+                                            <Trigger Property="Text" Value="Sell">
+                                                <Setter Property="Foreground" Value="{StaticResource AccentRose}"/>
+                                            </Trigger>
+                                            <Trigger Property="Text" Value="TopUp">
+                                                <Setter Property="Foreground" Value="{StaticResource PrimaryBlue}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Src Amt" Binding="{Binding SourceAmount, StringFormat=F2}" Width="75"/>
+                            <DataGridTextColumn Header="Src Cur" Binding="{Binding SourceCurrency}" Width="65"/>
+                            <DataGridTextColumn Header="Tgt Amt" Binding="{Binding TargetAmount, StringFormat=F2}" Width="75"/>
+                            <DataGridTextColumn Header="Tgt Cur" Binding="{Binding TargetCurrency}" Width="65"/>
+                            <DataGridTextColumn Header="Rate" Binding="{Binding ExchangeRate, StringFormat=F4}" Width="65"/>
+                            <DataGridTextColumn Header="Date &amp; Time" Binding="{Binding CreatedAt, StringFormat=g}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
