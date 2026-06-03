@@ -1,4 +1,4 @@
-﻿using System.ServiceModel;
+using System.ServiceModel;
 using ExchangeOffice.Contracts.Dtos;
 using ExchangeOffice.Contracts.Common;
 
@@ -48,5 +48,8 @@ namespace ExchangeOffice.Contracts.Interfaces
 
         [OperationContract]
         ServiceResult<TransactionDto[]> GetTransactionsByDateRange(int userId, System.DateTime fromDate, System.DateTime toDate);
+
+        [OperationContract]
+        ServiceResult<TransactionDto[]> GetAllTransactions();
     }
 }

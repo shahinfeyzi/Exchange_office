@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using ExchangeOffice.Contracts.Interfaces;
 using ExchangeOffice.Contracts.Dtos;
@@ -430,6 +430,20 @@ namespace ExchangeOffice.Service
             catch (Exception ex)
             {
                 return ServiceResult<TransactionDto[]>.Failure($"Error retrieving transactions: {ex.Message}");
+            }
+        }
+
+        public ServiceResult<TransactionDto[]> GetAllTransactions()
+        {
+            try
+            {
+                var transactions = _transactionRepository.GetAll();
+                var transactionDtos = TransactionDtoMapper.ToDtoArray(transactions);
+                return ServiceResult<TransactionDto[]>.Success(transactionDtos);
+            }
+            catch (Exception ex)
+            {
+                return ServiceResult<TransactionDto[]>.Failure($"Error retrieving all transactions: {ex.Message}");
             }
         }
     }
